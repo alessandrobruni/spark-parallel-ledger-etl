@@ -6,6 +6,9 @@ session** and writes the results to SQL Server.
 It is a portfolio project about **explicit Java concurrency around a data pipeline**: bounded parallelism,
 fail-fast cancellation, a serial fallback policy, and benchmarks that anyone can reproduce.
 
+**Bigtable variant:** [spark-bigtable-ledger-etl](https://github.com/alessandrobruni/spark-bigtable-ledger-etl) is
+the same pipeline plus a Bigtable serving table, filled by a sixth computation and read by key (local emulator).
+
 ![Pipeline: source data, checks in order, five calculations in parallel on one SparkSession, every write through the write strategy chosen at startup (batched INSERTs, driver bulk copy or own parallel bulk copy), report and audit](docs/images/pipeline.svg)
 
 > **Status: work in progress.** The job runs end to end, with unit tests and reproducible benchmarks.
