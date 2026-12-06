@@ -10,7 +10,7 @@ import dev.parallelledger.etl.io.JdbcOutputWriter;
 import dev.parallelledger.etl.io.OutputTable;
 
 /**
- * Every journal line with its amount in EUR: the detail-level output of the datamart (a fact table),
+ * Every journal line with its amount in EUR: the detail-level output of the job (a fact table),
  * about 1 million rows in FULL mode, while the other computations write only aggregates.
  */
 @Component
