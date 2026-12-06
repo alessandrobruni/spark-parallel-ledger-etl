@@ -1,5 +1,7 @@
 # spark-parallel-ledger-etl
 
+[![build](https://github.com/alessandrobruni/spark-parallel-ledger-etl/actions/workflows/build.yml/badge.svg)](https://github.com/alessandrobruni/spark-parallel-ledger-etl/actions/workflows/build.yml)
+
 A Spring Batch job that runs five independent accounting computations **in parallel on a single Apache Spark
 session** and writes the results to SQL Server.
 
@@ -459,7 +461,7 @@ faster reading of the sources, indexes created before vs after loading, FULL vs 
 - [x] Third write strategy, own SQL Server bulk copy writer: table lock, parallel loads on heap tables
 - [x] Detail-level output (1 million rows), to compare the write methods on real volume
 - [x] Benchmarks: serial vs parallel with the three write strategies, five runs per mode
-- [ ] CI with GitHub Actions
+- [x] CI with GitHub Actions: build and tests on every push
 - [ ] Integration tests: Testcontainers, fault injection
 - [ ] Generator: source tables loaded as heaps, primary keys and indexes built afterwards
 - [ ] Benchmarks: 10 million lines, fewer cores, faster reading of the sources

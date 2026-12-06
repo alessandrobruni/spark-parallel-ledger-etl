@@ -1,0 +1,22 @@
+# Build and unit tests on every push and pull request. No database needed: the concurrency tests use
+# fake computations, the bulk copy adapter test needs neither SQL Server nor a SparkSession.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      # "bash mvnw": the wrapper was committed from Windows and may not have the executable bit.
+      - name: Build and test
+        run: bash mvnw -B verify
