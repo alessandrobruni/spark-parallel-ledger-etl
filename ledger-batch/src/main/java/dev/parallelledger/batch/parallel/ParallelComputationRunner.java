@@ -69,6 +69,7 @@ public class ParallelComputationRunner {
         List<ComputationResult> results = new ArrayList<>();
 
         try (ExecutorService executor = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("calc-", 1).factory())) {
+            //ExecutorCompletionService It wraps an executor and gives me the futures in completion order
             CompletionService<ComputationResult> completion = new ExecutorCompletionService<>(executor);
             while (running.size() < plan.maxConcurrent() && pending.hasNext()) {
                 start(completion, running, pending.next(), scope);
@@ -86,6 +87,8 @@ public class ParallelComputationRunner {
                 if (pending.hasNext()) {
                     start(completion, running, pending.next(), scope);  // a slot is free: next one in plan order
                 }
+                //callback: records each result in the audit table as soon as it finishes,
+                // even if a later computation fails
                 onCompleted.accept(result);
                 results.add(result);
             }

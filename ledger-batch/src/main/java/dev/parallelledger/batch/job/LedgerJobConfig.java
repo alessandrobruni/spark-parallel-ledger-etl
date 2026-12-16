@@ -98,7 +98,7 @@ public class LedgerJobConfig {
                                 AuditRecorder audit) {
         return new StepBuilder("runComputations", jobRepository)
                 .tasklet((contribution, chunkContext) -> {
-                    RunScope scope = parameters(chunkContext);
+                    RunScope scope = parameters(chunkContext);//FULL or UPDATE, month to recompute in UPDATE mode, more filetre nonmadatory entity code
                     long jobExecutionId = jobExecutionId(chunkContext);
                     resources.prepare(scope);
                     try {

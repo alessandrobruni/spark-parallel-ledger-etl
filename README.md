@@ -102,24 +102,14 @@ and when running them one after another is actually faster.
   plan with fake computations. Latches drive every step, so the tests take milliseconds and never depend on
   timing.
 
+A normal run, at most three at a time. Only the job thread starts the computations, calls `onCompleted` and
+tracks the running ones, so none of that needs a lock (thread confinement):
+
+![Sequence of a normal run: the job thread starts three computations on virtual threads, then the next one each time one finishes, and writes each result to the audit table](docs/images/sequence-run.svg)
+
 What happens when a computation fails:
 
-```mermaid
-sequenceDiagram
-    participant J as Step 4 (job thread)
-    participant JL as calc-1 journal-line-eur
-    participant BS as calc-2 balance-sheet
-    participant TB as calc-3 trial-balance
-    participant IS as income-statement
-    participant VAT as vat-summary
-    Note over JL,TB: limit 3, heaviest first
-    Note over IS,VAT: pending, not started
-    TB-->>J: fails
-    J->>JL: cancel Spark jobs by tag + interrupt
-    J->>BS: cancel Spark jobs by tag + interrupt
-    Note over IS,VAT: never started
-    Note over J: close() waits for all threads, step FAILED
-```
+![Sequence of a fail-fast run: one computation throws, the job thread cancels the two running ones and never starts the pending ones, then step 4 fails](docs/images/sequence-fail-fast.svg)
 
 ## Load modes
 

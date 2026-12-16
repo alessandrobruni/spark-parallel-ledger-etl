@@ -94,6 +94,11 @@ class ParallelComputationRunnerTest {
         assertThat(results).extracting(ComputationResult::name).containsExactly("light", "medium", "heavy");
     }
 
+    // Guards the runner's thread confinement. If the callback ran in the virtual threads instead,
+    // two computations finishing at the same moment would call add() on the same ArrayList.
+    // ArrayList is not thread-safe: add() reads the size, writes the slot, then increments the size,
+    // so two threads can write the same slot and one result is lost. That happens only now and then,
+    // under load, so checking the results is not enough: this test checks which thread runs the callback.
     @Test
     void resultsAreHandedOverInTheCallerThread() {
         Thread caller = Thread.currentThread();
